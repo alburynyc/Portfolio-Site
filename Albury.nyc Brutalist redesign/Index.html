@@ -23,6 +23,9 @@ a:hover{color:#111;}
   .ab-about-grid > div:first-child{max-width:180px;}
   .ab-footer{flex-direction:column !important;align-items:flex-start !important;gap:8px !important;}
   .ab-stat-grid{grid-template-columns:1fr !important;}
+  .ab-sw-screens{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:72%;gap:20px !important;overflow-x:auto;}
+  .ab-sw-steps{grid-template-columns:1fr !important;}
+  .ab-sw-split{grid-template-columns:1fr !important;gap:32px !important;}
 }
 </style>
 </helmet>
@@ -242,6 +245,125 @@ a:hover{color:#111;}
   </div>
   </sc-if>
 
+  <sc-if value="{{ activeProject.isSwizzle }}" hint-placeholder-val="{{ false }}">
+  <section style="padding:0 clamp(20px,5vw,40px) 56px;border-bottom:1px solid #eee;">
+    <div class="ab-sw-screens" style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;">
+      <img src="./assets/swizzle-scanning.jpg" alt="Swizzle reading the labels in a photo of Garrett’s home bar" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+      <img src="./assets/swizzle-home.jpg" alt="Swizzle home screen with today’s picks and a grid of cocktail recipes" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+      <img src="./assets/swizzle-foryou.jpg" alt="Swizzle For You screen, where the app invents drinks for the bottles on your shelf" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px);border-bottom:1px solid #eee;">
+    <div class="ab-sw-split" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div>
+        <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 16px;">Live Demo</h2>
+        <div style="font-size:22px;line-height:1.4;letter-spacing:-0.3px;max-width:640px;margin-bottom:16px;">Go ahead, stock the bar.</div>
+        <p style="font-size:16px;line-height:1.7;color:#555;max-width:440px;margin:0 0 28px;">Give swizzle a shake with the live web prototype on the right - tap through it like you would on your phone.</p>
+        <ol style="list-style:none;margin:0 0 24px;padding:0;max-width:440px;">
+          <li style="display:flex;gap:20px;padding:14px 0;border-top:1px solid #eee;font-size:15px;line-height:1.5;color:#111;"><span style="color:#707070;">01</span><span>Scan my actual home bar and add the bottles</span></li>
+          <li style="display:flex;gap:20px;padding:14px 0;border-top:1px solid #eee;font-size:15px;line-height:1.5;color:#111;"><span style="color:#707070;">02</span><span>Browse every drink you can make</span></li>
+          <li style="display:flex;gap:20px;padding:14px 0;border-top:1px solid #eee;font-size:15px;line-height:1.5;color:#111;border-bottom:1px solid #eee;"><span style="color:#707070;">03</span><span>Open <i>For You</i> to ask the bartender for something new</span></li>
+        </ol>
+        <p style="font-size:13px;line-height:1.5;color:#707070;letter-spacing:0.3px;max-width:440px;margin:0;"><b>Prototype Notes<br></b>The photo is my real bar. The scan results and bartender drinks are preloaded for this demo, with a few extra bottles added to unlock more cocktails. In iOS app Claude does both live.</p>
+      </div>
+      <div style="width:100%;max-width:383px;height:780px;margin:0 auto;border:4px solid #111;border-radius:46px;overflow:hidden;background:#fff;">
+        <iframe src="./demo/swizzle.html" title="Swizzle live demo" loading="lazy" style="display:block;width:100%;height:100%;border:0;"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px);border-bottom:1px solid #eee;">
+    <div class="ab-stat-grid" style="display:grid;grid-template-columns:1fr 320px;gap:64px;align-items:center;">
+      <div>
+        <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 16px;">The Concept</h2>
+        <div style="font-size:22px;line-height:1.4;letter-spacing:-0.3px;max-width:640px;margin-bottom:16px;">While most cocktail apps hand you a shopping list. Swizzle starts with your shelf.</div>
+        <p style="font-size:16px;line-height:1.7;color:#555;max-width:600px;margin:0 0 16px;">Rather than providing recipes, shopping lists and unrealistic styled photos, Swizzle provides recipes that include only ingredients the user has on hand. It won an <a href="https://www.idesignawards.com/social/zoom.php?eid=9-17193-18&amp;count=1&amp;mode=">International Design Award</a>, and then it stayed what most concepts stay: a set of beautiful screens.</p>
+        <p style="font-size:14px;line-height:1.6;color:#707070;max-width:600px;margin:0;">Concept team: Garrett Albury (lead designer), Neha Guria, Olimpia Gonzalez, Dede Difazio</p>
+      </div>
+      <div style="text-align:center;padding:32px 20px;background:#fafafa;border:1px solid #eee;">
+        <div style="font-size:44px;letter-spacing:-1px;">Bronze</div>
+        <div style="font-size:13px;color:#707070;letter-spacing:0.3px;margin-top:10px;line-height:1.5;">International Design Awards, 2017<br>Multimedia / Interface Design</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px);border-bottom:1px solid #eee;">
+    <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 16px;">Vibe Coding</h2>
+    <div style="font-size:22px;line-height:1.4;letter-spacing:-0.3px;max-width:640px;margin-bottom:16px;">Nearly 10 years later, I picked the design of Swizzle back up with Claude and made it real.</div>
+    <p style="font-size:16px;line-height:1.7;color:#555;max-width:600px;margin:0 0 40px;">My process in using Claude code to build the iOS app was similar to how I engage with the tool in my day job at Capital One. Starting in Figma, I used Claude to write the code. I kept hold of the product, the taste, and the decisions. I even recorded the auditory cues myself using voice and guitar.</p>
+    <div class="ab-sw-steps" style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;">
+      <div style="border-top:1px solid #111;padding-top:16px;">
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">01</div>
+        <div style="font-size:17px;line-height:1.4;margin-bottom:8px;">Start from the design</div>
+        <div style="font-size:15px;line-height:1.6;color:#555;">The award-winning screens were the Start. After updating to a modern style and layout in Figma, I gave them to Claude and described how the app should behave.</div>
+      </div>
+      <div style="border-top:1px solid #111;padding-top:16px;">
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">02</div>
+        <div style="font-size:17px;line-height:1.4;margin-bottom:8px;">Prototype in conversation</div>
+        <div style="font-size:15px;line-height:1.6;color:#555;">The key piece I wanted to work was using Claude's AI model to accurately scan photos for bottles to use. From there I pulled recipes from the open source IBA cocktail recipe library.</div>
+      </div>
+      <div style="border-top:1px solid #111;padding-top:16px;">
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">03</div>
+        <div style="font-size:17px;line-height:1.4;margin-bottom:8px;">Go native</div>
+        <div style="font-size:15px;line-height:1.6;color:#555;">With the prototype working, I used Claude to help me bring it into SwiftUI and got it running natively on iOS. Currently the prototype is on my phone only and is not on the app store.</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px);border-bottom:1px solid #eee;">
+    <div class="ab-sw-split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:center;">
+      <div>
+        <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 16px;">From Concept to Product</h2>
+        <div style="font-size:22px;line-height:1.4;letter-spacing:-0.3px;max-width:640px;margin-bottom:16px;">First I matched the original. Then I redesigned it.</div>
+        <p style="font-size:16px;line-height:1.7;color:#555;max-width:600px;margin:0;">The layout of the original design worked in many ways, but the style was outdated and didn't integrate well with the live bar scan or current iOS best practices.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;">
+        <figure style="margin:0;">
+          <img src="./assets/swizzle-first-build.jpg" alt="First Swizzle build with a navy wordmark and colorful tiles holding lightbox signs" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+          <figcaption style="font-size: 13px; line-height: 1.5; color: #707070; letter-spacing: 0.3px; margin-top: 14px; text-align: center">2017 Concept</figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="./assets/swizzle-grid.jpg" alt="Redesigned Swizzle recipe grid in black and white with hand-drawn glass icons" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+          <figcaption style="font-size: 13px; line-height: 1.5; color: #707070; letter-spacing: 0.3px; margin-top: 14px; text-align: center">Redesigned home page</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px);border-bottom:1px solid #eee;">
+    <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 32px;">How It Works</h2>
+    <div class="ab-sw-screens" style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;">
+      <div>
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">01</div>
+        <div style="font-size:15px;margin-bottom:14px;">Snap your bottles</div>
+        <img src="./assets/swizzle-scan.jpg" alt="Camera screen framing a silver tray of bottles on Garrett’s home bar" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+      </div>
+      <div>
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">02</div>
+        <div style="font-size:15px;margin-bottom:14px;">AI tools read the labels*</div>
+        <img src="./assets/swizzle-library.jpg" alt="Library screen listing the bottles on the shelf and how many drinks they make" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+      </div>
+      <div>
+        <div style="font-size:14px;color:#707070;margin-bottom:14px;">03</div>
+        <div style="font-size:15px;margin-bottom:14px;">Make what you can, right now</div>
+        <img src="./assets/swizzle-recipe.jpg" alt="Carajillo recipe with Licor 43 marked In your bar" style="display:block;width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;border:4px solid #111;border-radius:12%/6%;background:#fafafa;">
+      </div>
+    </div>
+    <p style="font-size:13px;line-height:1.6;color:#707070;letter-spacing:0.3px;max-width:600px;margin:24px 0 0;">*Screens from the web prototype, where Claude reads the labels. In the iOS app, Apple’s Vision framework reads them right on the phone, and Claude powers the bartender.</p>
+  </section>
+
+  <section style="padding:48px clamp(20px,5vw,40px) 24px;">
+    <h2 style="font-size:12px;font-weight:400;letter-spacing:0.5px;text-transform:uppercase;color:#707070;margin:0 0 24px;">Where It Landed</h2>
+    <div style="font-size:clamp(40px,6vw,72px);line-height:1.1;letter-spacing:-2px;margin-bottom:16px;">Native on iOS</div>
+    <p style="font-size:17px;line-height:1.6;color:#555;max-width:560px;margin:0 0 40px;">A concept that lived in mockups for years now runs as a real app, built in SwiftUI.</p>
+    <div style="display:flex;gap:48px;flex-wrap:wrap;border-top:1px solid #eee;padding-top:32px;">
+      <div><div style="font-size:36px;letter-spacing:-0.3px;line-height:1.3;">152</div><div style="font-size:13px;color:#707070;letter-spacing:0.3px;margin-top:6px;">Recipes in the prototype</div></div>
+      <div><div style="font-size:36px;letter-spacing:-0.3px;line-height:1.3;">58</div><div style="font-size:13px;color:#707070;letter-spacing:0.3px;margin-top:6px;">Bottle types it recognizes</div></div>
+    </div>
+  </section>
+  </sc-if>
+
   <section class="ab-row" style="padding:32px clamp(20px,5vw,40px) 72px;border-top:1px solid #eee;margin-top:24px;display:flex;justify-content:space-between;align-items:center;">
     <div onClick="{{ goHome }}" style="font-size:13px;color:#999;letter-spacing:0.3px;cursor:pointer;transition:color 0.2s ease;" style-hover="{{ subtleHover }}">← Index</div>
     <div onClick="{{ activeProject.nextOpen }}" style="font-size:15px;color:#111;letter-spacing:0.3px;cursor:pointer;">Next — {{ activeProject.nextTitle }} →</div>
@@ -332,7 +454,11 @@ class Component extends DCLogic {
       impact: 'Though scoped as a one-time reissue, I designed the guided switching flow to outlive the launch. Today, every customer with a lost or stolen debit card is routed through the same experience to reconnect their payments. Key components built for this project have since been contributed back to the Capital One Design System.',
       confidential: true
     },
-    { index: '02', title: 'Capital One Cash', year: '2026', tags: 'Capital One · Confidential', desc: 'A concept for personal, no-app-required gifting between customers and anyone in their contacts.\n\n\nCustomers create a fully customizable digital gift card and send it to anyone in their contacts — regardless of whether they bank with us. Recipients authenticate with just a phone number, then load the cash to a digital wallet and spend it anywhere.', comingSoon: false, hasCaseStudy: false, showGeneric: true, pattern: 'url(./assets/cash-hover-preview.png)', images: ['url(./assets/cash-review-send.png)', 'url(./assets/cash-customize.png)'],
+    { index: '02', title: 'Swizzle', year: '2026', tags: 'Independent \u00b7 Concept to iOS', desc: 'An iOS cocktail app that shows you recipes using the bottles you already own. What began as an award-winning concept was vibe coded years later into a working iOS app with Claude.', comingSoon: false, hasCaseStudy: false, showGeneric: false, isSwizzle: true, pattern: 'url(./assets/swizzle-scanning.jpg)',
+      links: [
+        { label: 'International Design Awards', href: 'https://www.idesignawards.com/social/zoom.php?eid=9-17193-18&count=1&mode=' }
+      ] },
+    { index: '03', title: 'Capital One Cash', year: '2026', tags: 'Capital One · Confidential', desc: 'A concept for personal, no-app-required gifting between customers and anyone in their contacts.\n\n\nCustomers create a fully customizable digital gift card and send it to anyone in their contacts — regardless of whether they bank with us. Recipients authenticate with just a phone number, then load the cash to a digital wallet and spend it anywhere.', comingSoon: false, hasCaseStudy: false, showGeneric: true, pattern: 'url(./assets/cash-hover-preview.png)', images: ['url(./assets/cash-review-send.png)', 'url(./assets/cash-customize.png)'],
       howItWorks: [
         { num: '01', label: 'Personalize the card' },
         { num: '02', label: 'Send within a conversation' },
@@ -345,7 +471,7 @@ class Component extends DCLogic {
       ],
       visionForward: 'As a concept, Capital One Cash stakes a claim in a P2P moment banks have largely ceded to peer apps. The same personalized, no-account-required model could extend naturally toward allowances \u2014 the other underserved moment our research surfaced.',
       confidential: true },
-    { index: '03', title: 'coolstuff.nyc', year: '2020\u2013Present', tags: 'Independent \u00b7 Editorial', desc: 'coolstuff.nyc is two people: Anna & Garrett Albury — a couple of designers living in Brooklyn trying their best to be writers.', body: 'Self-directed editorial and commerce site. Every issue is designed, shot, and shipped by hand \u2014 a counterweight to the systems work done during the day.', comingSoon: false, hasCaseStudy: false, showGeneric: true, pattern: 'url(./assets/coolstuff-nyc-guides.png)', images: ['url(./assets/coolstuff-nyc-guides.png)', 'url(./assets/coolstuff-menu.png)', 'url(./assets/coolstuff-best-of-nyc.png)'],
+    { index: '04', title: 'coolstuff.nyc', year: '2020\u2013Present', tags: 'Independent \u00b7 Editorial', desc: 'coolstuff.nyc is two people: Anna & Garrett Albury — a couple of designers living in Brooklyn trying their best to be writers.', body: 'Self-directed editorial and commerce site. Every issue is designed, shot, and shipped by hand \u2014 a counterweight to the systems work done during the day.', comingSoon: false, hasCaseStudy: false, showGeneric: true, pattern: 'url(./assets/coolstuff-nyc-guides.png)', images: ['url(./assets/coolstuff-nyc-guides.png)', 'url(./assets/coolstuff-menu.png)', 'url(./assets/coolstuff-best-of-nyc.png)'],
       links: [
         { label: 'coolstuff.nyc', href: 'https://www.coolstuff.nyc' },
         { label: 'Newsletter', href: 'https://coolstuffnyc.substack.com' }
@@ -356,7 +482,7 @@ class Component extends DCLogic {
         { value: '45.1K', label: 'Instagram followers', valueSize: '36px', maxWidth: 'none' },
         { value: 'New York Magazine, MoMA, Perfectly Imperfect, Inc. Magazine', label: 'As seen in', valueSize: '17px', maxWidth: '260px' }
       ] },
-    { index: '04', title: 'Automatic Savings', year: '2019', tags: 'Capital One \u00b7 Lead Designer', desc: 'Machine learning\u2013powered savings tools that helped customers build financial resilience without lifting a finger.', comingSoon: false, hasCaseStudy: true, showGeneric: false, pattern: 'url(./assets/savings-rule.avif)',
+    { index: '05', title: 'Automatic Savings', year: '2019', tags: 'Capital One \u00b7 Lead Designer', desc: 'Machine learning\u2013powered savings tools that helped customers build financial resilience without lifting a finger.', comingSoon: false, hasCaseStudy: true, showGeneric: false, pattern: 'url(./assets/savings-rule.avif)',
       role: 'Lead Designer \u00b7 Concept \u2192 Launch',
       context: 'I led design for Capital One\u2019s machine learning\u2013powered automatic savings feature, creating simple, intuitive experiences that encouraged consistent saving. Collaborating with product and tech teams, I focused on building an experience that would drive long-term engagement.',
       stat: { value: '40%', label: 'of Americans can\u2019t cover a surprise $400 expense (Federal Reserve, 2018)' },
